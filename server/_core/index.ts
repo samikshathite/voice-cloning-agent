@@ -64,3 +64,7 @@ async function startServer() {
 }
 
 startServer().catch(console.error);
+
+// Start TTS job processor
+import { startTTSProcessor } from '../ttsProcessor';
+startTTSProcessor();
