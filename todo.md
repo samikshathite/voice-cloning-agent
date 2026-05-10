@@ -39,6 +39,7 @@
 - [x] Implement in-app notification system
 - [x] Implement email notification delivery
 - [x] Add notification preferences panel
+- [x] Add microphone recording feature for voice profiles
 
 ## Phase 6: Documentation
 - [x] Write setup and installation guide (README.md)
@@ -55,8 +56,8 @@
 - [x] Deliver project to user with documentation
 
 ## CRITICAL: User Action Required
-- [ ] Execute database migration SQL (0001_slow_juggernaut.sql) in Management UI > Database tab
-- [ ] Test voice profile creation with audio upload
+- [x] Execute database migration SQL (0001_slow_juggernaut.sql) in Management UI > Database tab
+- [ ] Test voice profile creation with microphone recording and S3 upload
 - [ ] Test script generation with Claude AI
 - [ ] Set up local TTS backend (GPT-SoVITS or Fish Speech)
 - [ ] Test TTS job submission and audio synthesis
