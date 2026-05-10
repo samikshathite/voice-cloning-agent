@@ -10,6 +10,7 @@ import { Link } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { useState } from "react";
 import { toast } from "sonner";
+import AudioRecorder from "@/components/AudioRecorder";
 
 export default function VoiceProfiles() {
   const { isAuthenticated } = useAuth();
@@ -107,7 +108,7 @@ export default function VoiceProfiles() {
                 New Profile
               </Button>
             </DialogTrigger>
-            <DialogContent className="bg-card border-border">
+            <DialogContent className="bg-card border-border max-h-[90vh] overflow-y-auto">
               <DialogHeader>
                 <DialogTitle className="heading-md neon-pink">Create Voice Profile</DialogTitle>
               </DialogHeader>
@@ -133,34 +134,49 @@ export default function VoiceProfiles() {
                 </div>
 
                 <div>
-                  <Label className="text-foreground">Reference Audio URL</Label>
+                  <Label className="text-foreground mb-2 block">Reference Audio</Label>
+                  <AudioRecorder
+                    onRecordingComplete={(data) => {
+                      setFormData({
+                        ...formData,
+                        referenceAudioUrl: data.audioUrl,
+                        referenceAudioKey: data.audioKey,
+                        durationSeconds: data.durationSeconds,
+                      });
+                      toast.success('Audio recorded and uploaded!');
+                    }}
+                  />
+                </div>
+
+                <div>
+                  <Label className="text-foreground text-xs text-muted-foreground">Or paste URL manually</Label>
                   <Input
                     value={formData.referenceAudioUrl}
                     onChange={(e) => setFormData({ ...formData, referenceAudioUrl: e.target.value })}
-                    className="bg-background border-border text-foreground"
-                    placeholder="https://..."
+                    className="bg-background border-border text-foreground text-sm"
+                    placeholder="https://... (optional)"
                   />
                 </div>
 
                 <div>
-                  <Label className="text-foreground">Reference Audio Key</Label>
+                  <Label className="text-foreground text-xs text-muted-foreground">S3 Key</Label>
                   <Input
                     value={formData.referenceAudioKey}
                     onChange={(e) => setFormData({ ...formData, referenceAudioKey: e.target.value })}
-                    className="bg-background border-border text-foreground"
-                    placeholder="S3 key"
+                    className="bg-background border-border text-foreground text-sm"
+                    placeholder="S3 key (auto-filled from recording)"
                   />
                 </div>
 
                 <div>
-                  <Label className="text-foreground">Duration (seconds)</Label>
+                  <Label className="text-foreground text-xs text-muted-foreground">Duration (seconds)</Label>
                   <Input
                     type="number"
                     min={10}
                     max={30}
                     value={formData.durationSeconds}
                     onChange={(e) => setFormData({ ...formData, durationSeconds: parseInt(e.target.value) })}
-                    className="bg-background border-border text-foreground"
+                    className="bg-background border-border text-foreground text-sm"
                   />
                 </div>
 
@@ -205,7 +221,7 @@ export default function VoiceProfiles() {
 
                 <Button 
                   onClick={handleCreate}
-                  disabled={createMutation.isPending}
+                  disabled={createMutation.isPending || !formData.name || !formData.referenceAudioUrl}
                   className="w-full bg-primary text-primary-foreground hover:bg-primary/80"
                 >
                   {createMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
