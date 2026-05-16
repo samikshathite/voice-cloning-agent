@@ -1,6 +1,6 @@
 import { getDb } from './db';
 import { eq } from 'drizzle-orm';
-import { ttsJobs } from '../drizzle/schema';
+import { ttsJobs, scripts, voiceProfiles } from '../drizzle/schema';
 import { notifyOwner } from './_core/notification';
 
 /**
@@ -121,30 +121,30 @@ export async function processPendingTTSJobs() {
         // If job doesn't have a backend job ID yet, submit it
         if (!job.jobId && job.ttsBackendUrl) {
           // Get script content
-          const scripts = await db
+          const scriptRows = await db
             .select()
-            .from(require('../drizzle/schema').scripts)
-            .where(eq(require('../drizzle/schema').scripts.id, job.scriptId));
+            .from(scripts)
+            .where(eq(scripts.id, job.scriptId));
 
-          if (!scripts.length) {
+          if (!scriptRows.length) {
             console.error(`Script ${job.scriptId} not found`);
             continue;
           }
 
-          const script = scripts[0];
+          const script = scriptRows[0];
 
           // Get voice profile
-          const profiles = await db
+          const profileRows = await db
             .select()
-            .from(require('../drizzle/schema').voiceProfiles)
-            .where(eq(require('../drizzle/schema').voiceProfiles.id, job.voiceProfileId));
+            .from(voiceProfiles)
+            .where(eq(voiceProfiles.id, job.voiceProfileId));
 
-          if (!profiles.length) {
+          if (!profileRows.length) {
             console.error(`Voice profile ${job.voiceProfileId} not found`);
             continue;
           }
 
-          const profile = profiles[0];
+          const profile = profileRows[0];
 
           // Submit to backend
           const submitResult = await submitTTSJob(job.id, {
