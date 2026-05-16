@@ -100,3 +100,10 @@ AWAITING USER ACTION - Database migration required to activate
 - Storage: S3-compatible
 - AI: Claude, Whisper, GPT-SoVITS/Fish Speech
 - Styling: Cyberpunk theme with neon effects
+
+## Phase 8: Random Script Generator for Voice Recording
+- [x] Create random script generator utility with diverse sample texts
+- [x] Integrate script display into AudioRecorder component
+- [x] Add "Generate New Script" button to refresh text
+- [x] Display script in large, readable font during recording
+- [x] Add script copy-to-clipboard functionality
