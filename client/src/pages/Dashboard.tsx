@@ -37,44 +37,34 @@ export default function Dashboard() {
         <h1 className="heading-lg mb-8 neon-pink">VOICE STUDIO</h1>
         
         <nav className="flex-1 space-y-4">
-          <Link href="/">
-            <a className="flex items-center gap-3 px-4 py-2 rounded hover:bg-accent/20 transition hud-border">
-              <Zap className="w-5 h-5 neon-cyan" />
-              <span>Dashboard</span>
-            </a>
+          <Link href="/" className="flex items-center gap-3 px-4 py-2 rounded hover:bg-accent/20 transition hud-border">
+            <Zap className="w-5 h-5 neon-cyan" />
+            <span>Dashboard</span>
           </Link>
           
-          <Link href="/voice-profiles">
-            <a className="flex items-center gap-3 px-4 py-2 rounded hover:bg-accent/20 transition hud-border">
-              <Mic className="w-5 h-5 neon-cyan" />
-              <span>Voice Profiles</span>
-            </a>
+          <Link href="/voice-profiles" className="flex items-center gap-3 px-4 py-2 rounded hover:bg-accent/20 transition hud-border">
+            <Mic className="w-5 h-5 neon-cyan" />
+            <span>Voice Profiles</span>
           </Link>
           
-          <Link href="/script-generator">
-            <a className="flex items-center gap-3 px-4 py-2 rounded hover:bg-accent/20 transition hud-border">
-              <FileText className="w-5 h-5 neon-cyan" />
-              <span>Script Generator</span>
-            </a>
+          <Link href="/script-generator" className="flex items-center gap-3 px-4 py-2 rounded hover:bg-accent/20 transition hud-border">
+            <FileText className="w-5 h-5 neon-cyan" />
+            <span>Script Generator</span>
           </Link>
           
-          <Link href="/tts-jobs">
-            <a className="flex items-center gap-3 px-4 py-2 rounded hover:bg-accent/20 transition hud-border">
-              <Zap className="w-5 h-5 neon-cyan" />
-              <span>TTS Jobs</span>
-              {pendingJobs > 0 && (
-                <span className="ml-auto bg-destructive text-destructive-foreground text-xs px-2 py-1 rounded">
-                  {pendingJobs}
-                </span>
-              )}
-            </a>
+          <Link href="/tts-jobs" className="flex items-center gap-3 px-4 py-2 rounded hover:bg-accent/20 transition hud-border">
+            <Zap className="w-5 h-5 neon-cyan" />
+            <span>TTS Jobs</span>
+            {pendingJobs > 0 && (
+              <span className="ml-auto bg-destructive text-destructive-foreground text-xs px-2 py-1 rounded">
+                {pendingJobs}
+              </span>
+            )}
           </Link>
           
-          <Link href="/transcriptions">
-            <a className="flex items-center gap-3 px-4 py-2 rounded hover:bg-accent/20 transition hud-border">
-              <Bell className="w-5 h-5 neon-cyan" />
-              <span>Transcriptions</span>
-            </a>
+          <Link href="/transcriptions" className="flex items-center gap-3 px-4 py-2 rounded hover:bg-accent/20 transition hud-border">
+            <Bell className="w-5 h-5 neon-cyan" />
+            <span>Transcriptions</span>
           </Link>
         </nav>
 
