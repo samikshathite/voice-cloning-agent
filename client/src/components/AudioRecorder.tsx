@@ -86,7 +86,12 @@ export default function AudioRecorder({ onRecordingComplete }: AudioRecorderProp
     if (recordedBlob && audioRef.current) {
       const url = URL.createObjectURL(recordedBlob);
       audioRef.current.src = url;
-      audioRef.current.play();
+      audioRef.current.play().catch(error => {
+        console.error('Playback error:', error);
+        toast.error('Failed to play audio');
+      });
+    } else {
+      toast.error('No recording available');
     }
   };
 
@@ -278,7 +283,18 @@ export default function AudioRecorder({ onRecordingComplete }: AudioRecorderProp
         )}
       </div>
 
-      <audio ref={audioRef} className="w-full" />
+      {/* Audio Player */}
+      {recordedBlob && (
+        <div className="bg-card border border-border rounded-lg p-4 space-y-2">
+          <p className="text-xs font-semibold text-cyan-400 uppercase">Playback</p>
+          <audio 
+            ref={audioRef} 
+            className="w-full" 
+            controls
+            onError={() => toast.error('Audio playback error')}
+          />
+        </div>
+      )}
 
       {duration > 30 && (
         <p className="text-xs text-destructive">Recording exceeds 30 seconds maximum</p>
