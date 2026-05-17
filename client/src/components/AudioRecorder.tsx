@@ -144,7 +144,7 @@ export default function AudioRecorder({ onRecordingComplete }: AudioRecorderProp
       const formData = new FormData();
       formData.append('file', recordedBlob, `recording-${Date.now()}.webm`);
 
-      const response = await fetch('/api/upload', {
+      const response = await fetch('/api/audio', {
         method: 'POST',
         body: formData,
       });
