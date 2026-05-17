@@ -186,7 +186,7 @@ Format the script with clear sections, speaking points, and estimated timing. Ma
       .input(z.object({
         scriptId: z.number(),
         voiceProfileId: z.number(),
-        ttsBackendUrl: z.string().url(),
+        ttsBackendUrl: z.string().min(1).regex(/^https?:\/\/.+/),
       }))
       .mutation(async ({ ctx, input }) => {
         return db.createTTSJob(ctx.user.id, {
@@ -227,7 +227,7 @@ Format the script with clear sections, speaking points, and estimated timing. Ma
 
     transcribeAudio: protectedProcedure
       .input(z.object({
-        audioUrl: z.string().url(),
+        audioUrl: z.string().min(1).regex(/^https?:\/\/.+/),
         audioKey: z.string(),
         language: z.string().optional(),
       }))
