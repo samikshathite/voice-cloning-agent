@@ -26,6 +26,24 @@ export default function TTSJobs() {
   });
 
   const handleCreate = async () => {
+    // Validate form
+    if (!formData.scriptId) {
+      toast.error('Please select a script');
+      return;
+    }
+    if (!formData.voiceProfileId) {
+      toast.error('Please select a voice profile');
+      return;
+    }
+    if (!formData.ttsBackendUrl) {
+      toast.error('Please enter TTS Backend URL (e.g., http://localhost:5000)');
+      return;
+    }
+    if (!formData.ttsBackendUrl.match(/^https?:\/\/.+/)) {
+      toast.error('TTS Backend URL must start with http:// or https://');
+      return;
+    }
+
     try {
       await createMutation.mutateAsync({
         scriptId: parseInt(formData.scriptId),
@@ -148,7 +166,7 @@ export default function TTSJobs() {
 
                 <Button 
                   onClick={handleCreate}
-                  disabled={createMutation.isPending}
+                  disabled={createMutation.isPending || !formData.scriptId || !formData.voiceProfileId || !formData.ttsBackendUrl}
                   className="w-full bg-primary text-primary-foreground hover:bg-primary/80"
                 >
                   {createMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
