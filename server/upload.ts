@@ -1,9 +1,21 @@
 import { Router, Request, Response } from 'express';
 import multer from 'multer';
 import { storagePut } from './storage';
+import { sdk } from './_core/sdk';
 
 const router = Router();
 const upload = multer({ storage: multer.memoryStorage() });
+
+// Authentication middleware for upload endpoint
+router.use(async (req: Request & { user?: any }, res: Response, next) => {
+  try {
+    const user = await sdk.authenticateRequest(req);
+    (req as any).user = user;
+  } catch (error) {
+    // Continue without user - endpoint will return 401
+  }
+  next();
+});
 
 /**
  * Audio upload endpoint
@@ -18,7 +30,7 @@ router.post('/audio', upload.single('file'), async (req: Request & { file?: Expr
     }
 
     const file = req.file;
-    const userId = (req as any).user?.id;
+    const userId = (req as any).user?.id || (req as any).user?.openId;
 
     if (!userId) {
       return res.status(401).json({ error: 'Unauthorized' });
